@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { GradientButton } from '@/components/ui/gradient-button';
 import { GradientCard } from '@/components/ui/gradient-card';
 import { ParticleBackground } from '@/components/animations/particle-background';
-import { Check, Zap, Crown, Building, Loader2 } from 'lucide-react';
+import { Check, Zap, Crown, Building, Loader as Loader2 } from 'lucide-react';
 import { STRIPE_PRODUCTS, getProductsByMode } from '@/stripe-config';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/components/ui/use-toast';
@@ -299,26 +299,28 @@ export const SubscriptionScreen: React.FC<SubscriptionScreenProps> = ({
         </div>
 
         {/* Continue Button */}
-        {selectedPlan && selectedPlan !== 'enterprise' && (
-          <div className="animate-scale-in">
-            <GradientButton
-              size="lg"
-              className="w-full"
-              onClick={handleContinue}
-              disabled={loading}
-            >
-              {loading ? (
-                <>
-                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                  Processing...
-                </>
-              ) : (
-                `Continue with ${plans.find(p => p.id === selectedPlan)?.name}`
-              )}
-            </GradientButton>
-          </div>
-        )}
       </div>
+      
+      {/* Fixed Continue Button */}
+      {selectedPlan && selectedPlan !== 'enterprise' && (
+        <div className="fixed bottom-6 left-6 right-6 max-w-md mx-auto animate-scale-in">
+          <GradientButton
+            size="lg"
+            className="w-full"
+            onClick={handleContinue}
+            disabled={loading}
+          >
+            {loading ? (
+              <>
+                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                Processing...
+              </>
+            ) : (
+              `Continue with ${plans.find(p => p.id === selectedPlan)?.name}`
+            )}
+          </GradientButton>
+        </div>
+      )}
     </div>
   );
 };
